@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123c32">
+<title>ETOA Pratique : le marché près de chez vous</title>
+<style>
+:root{--g:#123c32;--g2:#1e5949;--gi:#fff;--m:#eaf3ee;--bg:#f7f7f2;--s:#fff;--i:#18231f;--mu:#66736c;--l:#e3e9e4;--o:#ed9a52;--oi:#2c2117;--no:#a33a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#0d2b24;--g2:#6fcfa3;--gi:#06251a;--m:#1b3329;--bg:#0f1713;--s:#17231c;--i:#e8f1ec;--mu:#9db1a5;--l:#2a3a31;--no:#e07a68;color-scheme:dark}}
+:root[data-theme="dark"]{--g:#0d2b24;--g2:#6fcfa3;--gi:#06251a;--m:#1b3329;--bg:#0f1713;--s:#17231c;--i:#e8f1ec;--mu:#9db1a5;--l:#2a3a31;--no:#e07a68;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--i);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--g);z-index:10}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.5px}
+h1{font-size:clamp(2rem,7vw,3.6rem);letter-spacing:-1.5px;margin:0 0 14px;max-width:14em}
+h2{font-size:1.4rem;margin:0 0 6px}
+p{margin:0 0 12px}
+.w{width:min(1100px,calc(100% - 32px));margin:auto}
+.top{background:var(--g);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;height:58px}
+.brand{font-weight:850;font-size:1.25rem;letter-spacing:-.5px}.brand span{color:#a9d7b9}
+#navr{display:flex;gap:8px}
+.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:800;cursor:pointer;min-height:44px;background:var(--g2);color:var(--gi)}
+.btn.o{background:var(--o);color:var(--oi)}
+.btn.line{background:transparent;border:1px solid #8eafa0;color:#fff}
+.btn.wa{background:#1fa855;color:#fff}
+.btn.tx{background:none;color:var(--g2);padding:10px 6px}
+.band{background:var(--g);color:#fff;padding:34px 0 40px}
+.band p{color:#d9e8df;max-width:34em}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.main{padding:28px 0 56px}
+.steps,.cats,.cards{display:grid;gap:12px}
+.steps{grid-template-columns:1fr}
+.step{background:var(--s);border:1px solid var(--l);border-radius:14px;padding:16px}
+.step b{display:block;margin:6px 0 2px}.step span{font-size:1.6rem}
+.cats{grid-template-columns:repeat(3,1fr);margin-bottom:30px}
+.cat{background:var(--s);border:1px solid var(--l);border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:.85rem}
+.cat span{display:block;font-size:1.6rem;margin-bottom:6px}
+.cat.on{border:2px solid var(--g2);background:var(--m);padding:13px 5px}
+.cards{grid-template-columns:1fr}
+.card{background:var(--s);border:1px solid var(--l);border-radius:16px;overflow:hidden}
+.cover{height:110px;display:grid;place-items:center;font-size:3rem}
+.f{background:linear-gradient(135deg,#f8e6cf,#f4d5ae)}.s{background:linear-gradient(135deg,#eee4f2,#ddd0e8)}.h{background:linear-gradient(135deg,#e5e9ef,#d3dce8)}
+.cb{padding:14px}
+.tag{font-size:.72rem;background:var(--m);color:var(--g2);font-weight:750;border-radius:999px;padding:4px 9px}
+.card h3{font-size:1.05rem;margin:10px 0 4px}
+.d{font-size:.88rem;color:var(--mu);margin:0 0 8px}
+.lo,.st{font-size:.82rem;color:var(--mu)}.st{font-weight:700;margin-top:2px;color:var(--g2)}.st.no{color:var(--no)}
+.card .acts{margin-top:10px}.card .btn{padding:8px 12px;min-height:40px;font-size:.88rem}
+.empty,.note{font-size:.85rem;color:var(--mu)}
+.empty{border:1px dashed var(--l);border-radius:14px;padding:24px;text-align:center;grid-column:1/-1}
+.sb{background:var(--s);border-radius:14px;padding:6px;max-width:620px;margin-top:20px}
+.sb input{width:100%;border:0;outline:0;background:transparent;padding:11px;color:var(--i)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.cta{margin-top:40px;background:var(--g);color:#fff;border-radius:18px;padding:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta p{color:#d9e8df;margin:0}
+.cd{display:flex;gap:8px;margin:18px 0}
+.cd div{background:#ffffff1f;border-radius:12px;padding:10px 12px;text-align:center;min-width:66px}
+.cd b{display:block;font-size:1.7rem}.cd small{font-size:.72rem;opacity:.85}
+.rq{border-bottom:1px solid var(--l);padding:12px 0}
+.cover{overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.pl{list-style:none;margin:0 0 12px;padding:0}.pl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--l)}.pl b{white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}.kp div{background:var(--m);border-radius:12px;padding:10px;text-align:center}.kp b{display:block;font-size:1.5rem}.kp small{color:var(--mu)}
+footer{background:#141414;color:#e8e8e8;text-align:center;padding:38px 0 30px;font-size:.9rem}
+footer .fn{font-size:1.7rem;font-weight:850;color:var(--o);letter-spacing:-.5px}
+footer p{margin:10px auto;max-width:34em;color:#cfcfcf}
+footer a{color:var(--o)}
+footer .cp{color:#9a9a9a;font-size:.8rem;margin-top:20px}
+.modal{position:fixed;inset:0;background:#071d17c0;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:20}
+.modal.show{display:flex}
+.box{background:var(--s);border-radius:18px;width:min(480px,100%);max-height:88vh;overflow:auto;padding:22px;position:relative}
+.box h2{margin-right:36px}
+.x{position:absolute;right:14px;top:12px;border:0;background:var(--m);color:var(--i);width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+label{display:grid;gap:4px;font-weight:600;font-size:.9rem;margin-bottom:10px}
+input,select,textarea{padding:12px;border-radius:10px;border:1px solid var(--l);background:var(--bg);width:100%}
+.er{color:var(--no);font-size:.88rem;min-height:1.2em;margin:0 0 8px}
+.mu{color:var(--mu);font-size:.9rem}
+a{color:var(--g2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#17231c;color:#fff;padding:11px 16px;border-radius:30px;font-size:.85rem;display:none;z-index:30;max-width:90%;text-align:center}
+@media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(6,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.modal{align-items:center}}
+@media(min-width:920px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<header class="top"><div class="w nav"><div class="brand">ETOA <span>Pratique</span></div><div id="navr"></div></div></header>
+<main id="app"></main>
+<footer><div class="w"><div class="fn">ETOA Pratique</div><p><b>Chercher. Comparer. Contacter.</b></p><p>Le marché près de chez vous : retrouvez les commerçants, artisans et prestataires de votre quartier.</p><p><a href="#" onclick="about();return false">À propos</a> · <a href="#" onclick="contact();return false">Contact</a></p><div class="cp">BRADY BRANEL · © 2026 · Tous droits réservés.</div></div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="box" id="box"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var SB_URL="https://iylkqrdsolptrsqjijsx.supabase.co",SB_KEY="sb_publishable_mkTPeyvSG116m25yO-1KMg_yfG0Qsqe",WA="237656063427";
+var CATS=[["Alimentation","🥬"],["Restaurants","🍲"],["Beauté","💈"],["Mode","👗"],["Maison","🛠️"],["Services","🧰"]];
+var CV={Alimentation:"f",Restaurants:"f",Beauté:"s",Mode:"s",Maison:"h",Services:"h"},IC={Alimentation:"🥬",Restaurants:"🍲",Beauté:"💈",Mode:"👗",Maison:"🛠️",Services:"🧰"};
+var sb=null,S=null,P=null,LAUNCH=new Date("2027-02-01T08:00:00+01:00"),SHOPS=[],MY=null,REQ=null,DEM=[],LAST="",cat="Tous",q="",prev=false,tm=null;
+var $=function(s){return document.querySelector(s)};
+function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function nz(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function toast(t){var e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(function(){e.style.display="none"},3200)}
+function openM(h){$("#box").innerHTML='<button class="x" onclick="closeM()" aria-label="Fermer">×</button>'+h;$("#modal").classList.add("show")}
+function closeM(){$("#modal").classList.remove("show")}
+function isOpen(b){var d=new Date(),x=d.getHours()+d.getMinutes()/60;return x>=b.ouvre&&x<b.ferme}
+function tel(b){var d=String(b.telephone).replace(/\D/g,"");return d.length==9?"237"+d:d}
+function cn(v){var d=String(v).replace(/\D/g,"");if(d.length==9&&d[0]=="6")return"237"+d;if(d.length==12&&d.slice(0,4)=="2376")return d;return""}
+function msg(e){var m=(e&&e.message||"").toLowerCase();
+ if(m.indexOf("invalid login")>-1)return"E-mail ou mot de passe incorrect.";
+ if(m.indexOf("already")>-1)return"Ce compte existe déjà. Connectez-vous.";
+ if(m.indexOf("not confirmed")>-1)return"Confirmez d’abord votre adresse e-mail.";
+ if(m.indexOf("password")>-1)return"Mot de passe trop court (6 caractères minimum).";
+ if(m.indexOf("rate")>-1)return"Trop de tentatives. Patientez un moment.";
+ if(m.indexOf("fetch")>-1||m.indexOf("network")>-1)return"Impossible de joindre le serveur. Téléchargez le fichier et ouvrez-le dans Chrome, ou mettez-le sur votre hébergement.";
+ return"Une erreur est survenue ("+(e&&e.message||"inconnue")+")."}
+function nav(){var h="";
+ if(!S)h='<button class="btn line" onclick="auth(\'in\')">Se connecter</button><button class="btn o" onclick="auth(\'up\')">S’inscrire</button>';
+ else{if(P&&P.role=="admin")h+='<button class="btn o" onclick="adm()">Administration</button>';h+='<button class="btn line" onclick="acct()">Mon compte</button>'}
+ $("#navr").innerHTML=h}
+async function init(){
+ if(typeof supabase=="undefined"){$("#app").innerHTML='<div class="w main"><p>Connexion impossible : le service n’a pas pu être chargé. Vérifiez votre connexion internet.</p></div>';return}
+ sb=supabase.createClient(SB_URL,SB_KEY);
+ var r=await sb.auth.getSession();S=r.data.session;load()}
+async function load(){
+ if(!S){P=null;SHOPS=[];MY=null;REQ=null;route();return}
+ $("#app").innerHTML='<div class="w main"><p class="note">Chargement…</p></div>';
+ var u=S.user.id,g=await Promise.all([
+  sb.from("ep_profils").select("role,contact").eq("id",u).maybeSingle(),
+  sb.from("ep_reglages").select("launch_at").eq("id",1).maybeSingle(),
+  sb.from("ep_boutiques").select("*,ep_produits(id,nom,prix)").order("created_at"),
+  sb.from("ep_demandes").select("*").eq("user_id",u).order("created_at",{ascending:false}).limit(1)]);
+ var ge=g[0].error||g[2].error;if(ge)toast("Lecture impossible : "+ge.message);
+ P=g[0].data||{role:"client",contact:S.user.email};
+ if(g[1].data)LAUNCH=new Date(g[1].data.launch_at);
+ SHOPS=g[2].data||[];REQ=(g[3].data||[])[0]||null;
+ MY=SHOPS.filter(function(b){return b.owner_id==u})[0]||null;
+ route()}
+function route(){clearInterval(tm);nav();var a=$("#app");
+ if(!S)a.innerHTML=landing();
+ else if(new Date()<LAUNCH&&P.role=="client"&&!prev){a.innerHTML=waiting();tick();tm=setInterval(tick,1000)}
+ else{a.innerHTML=market();cards()}
+ window.scrollTo(0,0)}
+function landing(){return '<div class="band"><div class="w"><h1>Tout ce qu’il vous faut, près de chez vous.</h1><p>Vous cherchez un cordonnier, une couturière ou une quincaillerie, mais vous n’avez aucun numéro à appeler ? ETOA Pratique réunit les commerçants, artisans et prestataires de votre quartier au même endroit.</p><div class="acts"><button class="btn o" onclick="auth(\'up\')">Créer mon compte</button><button class="btn line" onclick="auth(\'in\')">Se connecter</button></div></div></div><div class="w main"><h2>Comment ça marche</h2><div class="steps"><div class="step"><span>📱</span><b>Créez votre compte</b>Avec votre adresse e-mail.</div><div class="step"><span>🧭</span><b>Parcourez les catégories</b>Artisans, restaurants, boutiques, services : tout le quartier est là.</div><div class="step"><span>📞</span><b>Contactez en un clic</b>Appelez ou écrivez sur WhatsApp, sans intermédiaire.</div></div><p class="note" style="margin-top:18px">Vous tenez un commerce ? Créez votre compte, puis touchez « Enregistrer un commerce ». Le marché ouvre bientôt.</p></div>'}
+function waiting(){var pend=REQ&&REQ.statut=="en_attente",b="",n="";
+ if(MY){n="Votre boutique est créée. Complétez-la dès maintenant.";b+='<button class="btn o" onclick="shop()">Ma boutique</button>'}
+ else if(pend)n="Votre demande de boutique est en attente de validation.";
+ else{if(REQ&&REQ.statut=="refusee")n="Votre dernière demande n’a pas été retenue. Écrivez-nous sur WhatsApp pour en savoir plus.";b+='<button class="btn o" onclick="reg()">Enregistrer un commerce</button>'}
+ if(P&&P.role=="admin")b+='<button class="btn line" onclick="prev=true;route()">Voir le marché</button>';
+ return '<div class="band"><div class="w"><h1>Le marché ouvre le '+ldate()+'.</h1><div class="cd" id="cd"></div><p>Votre compte est créé. Les boutiques sont en préparation : vous les découvrirez dès l’ouverture.</p>'+(n?'<p><b>'+n+'</b></p>':'')+'<div class="acts">'+b+'</div></div></div>'}
+function tick(){var s=Math.floor((LAUNCH-new Date())/1000),e=$("#cd");if(s<=0){route();return}if(!e)return;
+ var p=[[Math.floor(s/86400),"jours"],[Math.floor(s%86400/3600),"heures"],[Math.floor(s%3600/60),"minutes"],[s%60,"secondes"]];
+ e.innerHTML=p.map(function(x){return"<div><b>"+x[0]+"</b><small>"+x[1]+"</small></div>"}).join("")}
+function market(){var pend=REQ&&REQ.statut=="en_attente",c="";
+ if(!MY&&!pend)c='<section class="cta"><div><h2>Vous avez un commerce ?</h2><p>Envoyez votre demande : une fois acceptée, vous gérez votre boutique vous-même.</p></div><button class="btn o" onclick="reg()">Enregistrer un commerce</button></section>';
+ return '<div class="band"><div class="w"><h1>Qu’est-ce que vous cherchez aujourd’hui ?</h1><div class="sb"><input id="q" type="search" placeholder="Ex. coiffeur, poisson, couture…" aria-label="Rechercher" oninput="q=this.value;cards()"></div></div></div><div class="w main">'+(new Date()<LAUNCH?'<p class="note">Aperçu réservé aux boutiques : les clients verront le marché dès le '+ldate()+'.</p>':'')+'<h2>Catégories</h2><div class="cats">'+CATS.map(function(c){return'<button class="cat" data-c="'+c[0]+'" onclick="pick(\''+c[0]+'\')"><span>'+c[1]+'</span>'+c[0]+'</button>'}).join("")+'</div><div class="head"><h2 id="lt">À découvrir</h2><button class="btn tx" id="all" onclick="pick(\'Tous\')" hidden>Tout voir</button></div><div class="cards" id="cards"></div>'+c+'</div>'}
+function pick(c){cat=(cat==c)?"Tous":c;cards()}
+function cards(){var t=nz(q.trim()),r=[];
+ SHOPS.forEach(function(b,i){if(b.actif&&(cat=="Tous"||b.categorie==cat)&&(!t||nz(b.nom+" "+b.categorie+" "+(b.description||"")+" "+(b.tarifs||"")+" "+(b.ep_produits||[]).map(function(p){return p.nom}).join(" ")).indexOf(t)>-1))r.push(card(i,b))});
+ $("#cards").innerHTML=r.length?r.join(""):'<div class="empty">'+(SHOPS.length?"Aucun résultat. Essayez un autre mot ou une autre catégorie.":"Les premiers commerces arrivent bientôt.")+'</div>';
+ $("#lt").textContent=cat=="Tous"?"À découvrir":cat;$("#all").hidden=cat=="Tous";
+ document.querySelectorAll(".cat").forEach(function(x){x.classList.toggle("on",x.dataset.c==cat)})}
+function ph(b){return b.photo_url?'<img src="'+E(b.photo_url)+'" alt="" loading="lazy">':IC[b.categorie]}
+function links(b){return'<a class="btn" href="tel:+'+tel(b)+'">Appeler</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+tel(b)+'?text='+encodeURIComponent("Bonjour, je vous contacte depuis ETOA Pratique.")+'">WhatsApp</a>'}
+function plist(pr){return pr.map(function(p){return'<li>'+E(p.nom)+(p.prix!=null?'<b>'+Number(p.prix).toLocaleString("fr-FR")+' FCFA</b>':'')+'</li>'}).join("")}
+function card(i,b){var o=isOpen(b);return '<article class="card"><div class="cover '+(b.photo_url?'':CV[b.categorie])+'">'+ph(b)+'</div><div class="cb"><span class="tag">'+E(b.categorie)+'</span><h3>'+E(b.nom)+'</h3><p class="d">'+E(b.description)+'</p><div class="lo">📍 '+E(b.localisation)+'</div><div class="st'+(o?'':' no')+'">'+(o?"Ouvert, ferme à "+b.ferme+" h":"Fermé, ouvre à "+b.ouvre+" h")+'</div><div class="acts">'+links(b)+'<button class="btn tx" onclick="det('+i+')">Voir la fiche</button></div></div></article>'}
+function det(i){var b=SHOPS[i],pr=b.ep_produits||[];
+ openM('<div class="cover '+(b.photo_url?'':CV[b.categorie])+'" style="border-radius:12px;margin-bottom:12px;height:170px">'+ph(b)+'</div><span class="tag">'+E(b.categorie)+'</span><h2 style="margin-top:8px">'+E(b.nom)+'</h2><p>'+E(b.description)+'</p><p>📍 '+E(b.localisation)+'<br>🕒 Tous les jours, '+b.ouvre+' h à '+b.ferme+' h'+(b.tarifs?'<br>💰 '+E(b.tarifs):'')+'</p>'+(pr.length?'<h3>Produits et services</h3><ul class="pl">'+plist(pr)+'</ul>':'')+'<div class="acts">'+links(b)+'</div>')}
+function shrink(f){return new Promise(function(ok,ko){var i=new Image(),u=URL.createObjectURL(f);i.onload=function(){var k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):ko()},"image/jpeg",.75)};i.onerror=ko;i.src=u})}
+async function up(f){var b=await shrink(f),p=S.user.id+"/"+Date.now()+".jpg",r=await sb.storage.from("ep-images").upload(p,b,{contentType:"image/jpeg"});if(r.error)throw r.error;return sb.storage.from("ep-images").getPublicUrl(p).data.publicUrl}
+function reg(){openM('<h2>Enregistrer un commerce</h2><p class="mu">Votre demande est étudiée, puis votre compte boutique est créé si elle est acceptée.</p><form onsubmit="return sendReg(event,this)"><label>Nom du commerce<input name="n" required minlength="2" maxlength="80"></label><label>Catégorie<select name="c">'+CATS.map(function(c){return'<option>'+c[0]+'</option>'}).join("")+'</select></label><label>Localisation (repère connu)<input name="l" required minlength="2" maxlength="120"></label><label>Numéro WhatsApp<input name="t" type="tel" inputmode="tel" required placeholder="6XX XX XX XX"></label><label>Principaux produits ou services<textarea name="d" rows="3" maxlength="500" required minlength="10" placeholder="Ex. riz, huile, savon, boissons…"></textarea></label><label>Photo de votre commerce (facultatif)<input name="ph" type="file" accept="image/*"></label><p class="er" id="re" role="alert"></p><button class="btn" type="submit">Envoyer ma demande</button></form>')}
+async function sendReg(e,f){e.preventDefault();var v=function(k){return f.elements[k].value.trim()},t=cn(v("t")),er=$("#re"),u=null;
+ if(!t){er.textContent="Entrez un numéro à 9 chiffres commençant par 6 (ex. 656063427).";return false}
+ var b=f.querySelector("button");b.disabled=true;er.textContent="Envoi en cours…";
+ try{var fl=f.elements.ph.files[0];if(fl)u=await up(fl)}catch(x){er.textContent="La photo n’a pas pu être envoyée. Réessayez ou retirez-la.";b.disabled=false;return false}
+ var r=await sb.from("ep_demandes").insert({user_id:S.user.id,nom:v("n"),categorie:v("c"),localisation:v("l"),whatsapp:t,description:v("d"),photo_url:u});
+ if(r.error){b.disabled=false;er.textContent=r.error.code=="23505"?"Vous avez déjà une demande en attente.":"Impossible d’envoyer la demande ("+(r.error.code||"")+" "+r.error.message+").";return false}
+ var m="Bonjour, je viens d’envoyer une demande d’ouverture de boutique sur ETOA Pratique : "+v("n")+". Compte : "+S.user.email;
+ openM('<h2>Demande enregistrée</h2><p>Elle sera étudiée rapidement. Prévenez aussi l’administrateur sur WhatsApp pour aller plus vite.</p><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(m)+'">Prévenir sur WhatsApp</a><button class="btn tx" onclick="closeM();load()">Fermer</button></div>');return false}
+function shop(){var b=MY,pr=b.ep_produits||[];
+ openM('<h2>Ma boutique</h2><p class="mu">'+E(b.nom)+' · '+E(b.categorie)+'</p><div class="acts" style="margin:0 0 14px"><button class="btn o" onclick="det('+SHOPS.indexOf(b)+')">Voir ma boutique comme un client</button></div><form onsubmit="return saveShop(event,this)"><label>Photo principale'+(b.photo_url?' (déjà enregistrée, choisissez-en une pour la remplacer)':'')+'<input name="ph" type="file" accept="image/*"></label><label>Description<textarea name="d" rows="3" maxlength="500">'+E(b.description)+'</textarea></label><label>Infos tarifs (facultatif)<input name="p" maxlength="300" value="'+E(b.tarifs)+'" placeholder="Ex. Livraison gratuite dès 5 000 FCFA"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Ouvre à (h)<input name="o" type="number" min="0" max="23" value="'+b.ouvre+'"></label><label>Ferme à (h)<input name="f" type="number" min="1" max="24" value="'+b.ferme+'"></label></div><p class="er" id="se" role="alert"></p><button class="btn" type="submit">Enregistrer</button></form><h3 style="margin:22px 0 8px">Mes produits ('+pr.length+')</h3><ul class="pl">'+pr.map(function(p,i){return'<li>'+E(p.nom)+(p.prix!=null?'<b>'+Number(p.prix).toLocaleString("fr-FR")+' FCFA</b>':'')+'<button class="btn tx" onclick="delP('+i+')" aria-label="Retirer">×</button></li>'}).join("")+'</ul><form onsubmit="return addP(event,this)"><label>Ajouter des produits<textarea name="l" rows="4" placeholder="Un produit par ligne. Prix facultatif après un point-virgule :&#10;Riz 5 kg ; 4500&#10;Huile 1 L"></textarea></label><p class="er" id="pe" role="alert"></p><button class="btn" type="submit">Ajouter à ma liste</button></form>')}
+async function saveShop(e,f){e.preventDefault();var v=function(k){return f.elements[k].value.trim()},er=$("#se");
+ if(!(+v("f")>+v("o"))){er.textContent="L’heure de fermeture doit être après l’ouverture.";return false}
+ var d={description:v("d")||null,tarifs:v("p")||null,ouvre:+v("o"),ferme:+v("f")};
+ try{var fl=f.elements.ph.files[0];if(fl)d.photo_url=await up(fl)}catch(x){er.textContent="La photo n’a pas pu être envoyée. Réessayez.";return false}
+ var r=await sb.from("ep_boutiques").update(d).eq("id",MY.id);
+ if(r.error){er.textContent="Enregistrement impossible ("+r.error.message+").";return false}
+ await load();toast("Boutique mise à jour.");shop();return false}
+async function addP(e,f){e.preventDefault();var er=$("#pe"),rows=[];
+ f.elements.l.value.split("\n").forEach(function(s){var a=s.split(";"),n=a[0].trim(),p=parseInt((a[1]||"").replace(/\D/g,""),10);if(n.length>=2&&rows.length<60)rows.push({boutique_id:MY.id,nom:n.slice(0,80),prix:isNaN(p)?null:p})});
+ if(!rows.length){er.textContent="Écrivez au moins un produit (2 lettres minimum).";return false}
+ var r=await sb.from("ep_produits").insert(rows);
+ if(r.error){er.textContent="Ajout impossible ("+r.error.message+").";return false}
+ await load();shop();return false}
+async function delP(i){var r=await sb.from("ep_produits").delete().eq("id",MY.ep_produits[i].id);if(r.error){toast("Échec : "+r.error.message);return}await load();shop()}
+async function adm(){openM('<h2>Administration</h2><div id="al">Chargement…</div>');
+ var g=await Promise.all([sb.from("ep_demandes").select("*").eq("statut","en_attente").order("created_at"),sb.from("ep_profils").select("id,contact,role")]),C={},pf=g[1].data||[];
+ pf.forEach(function(x){C[x.id]=x.contact});DEM=g[0].data||[];
+ var kp=function(n,l){return'<div><b>'+n+'</b><small>'+l+'</small></div>'};
+ $("#al").innerHTML='<div class="kp">'+kp(pf.length,"comptes")+kp(SHOPS.length,"boutiques")+kp(DEM.length,"demandes")+'</div><h3>Demandes à traiter</h3>'
+ +(DEM.length?DEM.map(function(d,i){return'<div class="rq">'+(d.photo_url?'<img src="'+E(d.photo_url)+'" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:8px">':'')+'<b>'+E(d.nom)+'</b> · '+E(d.categorie)+'<br><span class="mu">📍 '+E(d.localisation)+'<br>📞 '+E(d.whatsapp)+'<br>✉️ '+E(C[d.user_id])+'</span><p class="d">'+E(d.description)+'</p><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+E(d.whatsapp)+'?text='+encodeURIComponent("Bonjour, je suis l’administrateur d’ETOA Pratique. Je vous contacte au sujet de votre demande pour "+d.nom+".")+'">Écrire</a><button class="btn" onclick="dec('+i+',1)">Accepter</button><button class="btn tx" onclick="dec('+i+',0)">Refuser</button></div></div>'}).join(""):'<p class="mu">Aucune demande en attente.</p>')
+ +'<h3 style="margin-top:20px">Boutiques enregistrées</h3>'
+ +(SHOPS.length?SHOPS.map(function(b,i){return'<div class="rq"><b>'+E(b.nom)+'</b> · '+E(b.categorie)+(b.actif?'':' · masquée')+'<br><span class="mu">✉️ '+E(C[b.owner_id])+' · '+(b.ep_produits||[]).length+' produit(s)</span><div class="acts"><button class="btn tx" onclick="det('+i+')">Voir la fiche</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+tel(b)+'">WhatsApp</a></div></div>'}).join(""):'<p class="mu">Aucune boutique pour le moment.</p>')
+ +'<div class="acts"><button class="btn o" onclick="crForm()">Créer une boutique pour quelqu’un</button></div>'}
+function crForm(){openM('<h2>Créer une boutique</h2><p class="mu">La personne doit déjà avoir un compte ETOA Pratique avec cet e-mail.</p><form onsubmit="return crSend(event,this)"><label>E-mail du propriétaire<input name="e" type="email" required></label><label>Nom du commerce<input name="n" required minlength="2" maxlength="80"></label><label>Catégorie<select name="c">'+CATS.map(function(c){return'<option>'+c[0]+'</option>'}).join("")+'</select></label><label>Localisation (repère connu)<input name="l" required minlength="2" maxlength="120"></label><label>Numéro WhatsApp<input name="t" type="tel" inputmode="tel" required placeholder="6XX XX XX XX"></label><label>Description<textarea name="d" rows="3" maxlength="500"></textarea></label><p class="er" id="ce" role="alert"></p><button class="btn" type="submit">Créer la boutique</button></form>')}
+async function crSend(e,f){e.preventDefault();var v=function(k){return f.elements[k].value.trim()},t=cn(v("t")),er=$("#ce");
+ if(!t){er.textContent="Numéro invalide : 9 chiffres commençant par 6 (ex. 656063427).";return false}
+ var r=await sb.rpc("ep_creer_boutique",{p_email:v("e"),p_nom:v("n"),p_categorie:v("c"),p_localisation:v("l"),p_telephone:t,p_description:v("d")||null});
+ if(r.error){er.textContent=r.error.message;return false}
+ toast("Boutique créée.");await load();adm();return false}
+async function dec(i,ok){var r=await sb.rpc(ok?"ep_accepter_demande":"ep_refuser_demande",{demande_id:DEM[i].id});
+ if(r.error){toast("Échec : "+r.error.message);return}
+ toast(ok?"Boutique créée.":"Demande refusée.");adm();load()}
+function acct(){var r={client:"client",boutique:"boutique",admin:"administrateur"}[P.role]||"client";
+ openM('<h2>Mon compte</h2><p>Connecté : <b id="ac"></b></p><p class="mu">Type de compte : '+r+'.</p><div class="acts">'+(MY?'<button class="btn" onclick="shop()">Ma boutique</button>':'')+'<button class="btn tx" onclick="out()">Se déconnecter</button></div>');$("#ac").textContent=S.user.email}
+async function out(){await sb.auth.signOut();S=null;prev=false;closeM();load()}
+function auth(m){var up=m=="up";
+ openM('<h2>'+(up?"Créer mon compte":"Se connecter")+'</h2><form onsubmit="return sub(event,'+up+')"><label>Adresse e-mail<input id="a1" type="email" required autocomplete="username"></label><label>Mot de passe (6 caractères minimum)<input id="a2" type="password" minlength="6" required autocomplete="'+(up?"new":"current")+'-password"></label>'+(up?'<label>Confirmer le mot de passe<input id="a3" type="password" required autocomplete="new-password"></label>':'')+'<p class="er" id="ae" role="alert"></p><button class="btn" type="submit">'+(up?"Créer mon compte":"Me connecter")+'</button></form><p class="mu" style="margin-top:12px">'+(up?'Déjà un compte ? <a href="#" onclick="auth(\'in\');return false">Se connecter</a>':'Pas encore de compte ? <a href="#" onclick="auth(\'up\');return false">S’inscrire</a>')+'</p>')}
+async function sub(e,up){e.preventDefault();var er=$("#ae"),c=$("#a1").value.trim().toLowerCase(),p=$("#a2").value;
+ if(up&&p!=$("#a3").value){er.textContent="Les deux mots de passe sont différents.";return false}
+ er.textContent="";
+ var r=up?await sb.auth.signUp({email:c,password:p}):await sb.auth.signInWithPassword({email:c,password:p});
+ if(r.error){er.textContent=msg(r.error);return false}
+ if(!r.data.session){openM('<h2>Vérifiez votre e-mail</h2><p>Un lien de confirmation vient d’être envoyé. Touchez-le, puis revenez vous connecter.</p><button class="btn" onclick="auth(\'in\')">Se connecter</button>');return false}
+ S=r.data.session;closeM();load();return false}
+function contact(){openM('<h2>Nous contacter</h2><p class="mu">Choisissez le moyen qui vous convient.</p><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Bonjour, je vous contacte depuis ETOA Pratique.")+'">Écrire sur WhatsApp</a><a class="btn" href="mailto:'+"branelbrady"+"@gmail.com"+'?subject='+encodeURIComponent("ETOA Pratique")+'">Envoyer un e-mail</a></div>')}
+function about(){openM('<h2>À propos</h2><p>ETOA Pratique est le marché numérique de proximité de votre quartier. Il réunit au même endroit les commerçants, les artisans et les prestataires de services.</p><p>Vous trouvez ce dont vous avez besoin, vous comparez, puis vous contactez directement le vendeur par appel ou par WhatsApp.</p><p>Pour les commerçants, c’est une vitrine numérique permanente, simple à utiliser, même avec un téléphone ordinaire.</p><p>Le projet démarre dans le quartier ETOA et grandira progressivement. Vous avez un commerce ? Créez votre compte, puis touchez « Enregistrer un commerce ».</p>')}
+function ldate(){var o={timeZone:"Africa/Douala"},d=LAUNCH.toLocaleDateString("fr-FR",Object.assign({day:"numeric",month:"long",year:"numeric"},o)),t=LAUNCH.toLocaleTimeString("fr-FR",Object.assign({hour:"2-digit",minute:"2-digit",hour12:false},o)).split(":");return d.replace(/^1 /,"1er ")+", à "+(+t[0])+" h"+(t[1]!="00"?" "+t[1]:"")}
+init();
+</script>
+</body>
+</html>
